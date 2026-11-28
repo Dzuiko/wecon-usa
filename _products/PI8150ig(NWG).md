@@ -4,7 +4,7 @@ title: "15inch PI8150ig HMI"
 category: "HMI"
 sku: PI8150ig(NWG)
 price: 800
-stock: 1
+stock: 0
 image: /img/PI8150ig(NWG)-1.jpg
 images:
   - /img/PI8150ig(NWG)-1.jpg
