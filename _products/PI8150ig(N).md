@@ -8,9 +8,9 @@ stock: 1
 image: /img/PI8150ig(NWG)-1.jpg
 images:
   - /img/PI8150ig(NWG)-1.jpg
-  - /img/img/PI8150ig_N-1.jpg
+  - /img/PI8150ig_N-1.jpg
   - /img/PI8150ig(NWG)-3.jpg
-  - /img/img/PI8150ig_N-2.jpg
+  - /img/PI8150ig_N-2.jpg
 specs:
   - V-Net Functions
     - Realtime Data 300
