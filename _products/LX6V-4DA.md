@@ -1,6 +1,6 @@
 ---
 layout: product
-title: "LV6V-4DA Expansion Module"
+title: "LX6V-4DA Expansion Module"
 category: "Expansion Module"
 sku: LX6V-4DA
 price: 131
