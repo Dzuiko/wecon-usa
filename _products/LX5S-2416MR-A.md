@@ -11,7 +11,7 @@ images:
   - /img/2416MR2.jpg
   - /img/2416MR3.jpg
 specs:
-  - I/O Configuration: 24 digital inputs (24V DC) and 16 relay outputs (up to 2A per point / 8A per COM, <250V AC or <30V DC)
+  - I/O 24 digital inputs (24V DC) and 16 relay outputs (up to 2A per point / 8A per COM, <250V AC or <30V DC)
   - Pulse counter 6
   - RS485 2
   - Board 2
