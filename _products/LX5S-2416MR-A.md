@@ -5,9 +5,9 @@ category: "PLC"
 sku: LX5S-2416MR-A
 price: 377
 stock: 1
-image: /img/LX5S-2416MR.jpg
+image: /img/2416MR1.png
 images:
-  - /img/2416MR1.jpg
+  - /img/2416MR1.png
   - /img/2416MR2.jpg
   - /img/2416MR3.jpg
 specs:
