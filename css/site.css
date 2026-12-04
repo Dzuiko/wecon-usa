@@ -14,6 +14,8 @@ body {
 
 .topbar {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   justify-content: space-between;
   align-items: center;
   padding: 0.5rem 1rem;
@@ -24,9 +26,15 @@ body {
   height: 48px;
 }
 
+.topbar .nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
 .topbar .nav a {
   color: #fff;
-  margin-left: 1rem;
   text-decoration: none;
 }
 
@@ -158,19 +166,28 @@ button.btn {
   cursor: pointer;
 }
 
-.quote-bar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: #fff;
-  text-align: right;
-  padding: 0.5rem 1rem;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+.topbar .nav .quote-link {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  font-weight: bold;
+  white-space: nowrap;
 }
 
-.quote-bar a {
-  color: #0d3b66;
-  font-weight: bold;
+.topbar .nav .quote-link.has-items {
+  color: #19212a;
+  background: #ffd34e;
+  border-color: #ffd34e;
+}
+
+.topbar .nav .quote-link:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.quote-nav-message {
+  color: #fff;
+  flex-basis: 100%;
 }
 
 .quote-page {

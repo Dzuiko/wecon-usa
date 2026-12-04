@@ -3,6 +3,7 @@
 
   const storageKey = 'wecon-quote-list';
   const count = document.getElementById('quote-count');
+  const quoteLink = count.parentElement;
   const barError = document.getElementById('quote-bar-error');
   const addButton = document.querySelector('[data-quote-add]');
   const addStatus = document.getElementById('quote-add-status');
@@ -34,6 +35,7 @@
 
   function showStorageError() {
     count.textContent = '(?)';
+    quoteLink.classList.remove('has-items');
     if (barError) barError.hidden = false;
     const message = 'Unable to access your quote list. Please check your browser storage settings or contact us.';
     if (status) status.textContent = message;
@@ -54,6 +56,7 @@
     count.textContent = '(' + items.reduce(function (total, item) {
       return total + item.quantity;
     }, 0) + ')';
+    quoteLink.classList.toggle('has-items', items.length > 0);
     if (barError) barError.hidden = true;
     if (!app) return;
 

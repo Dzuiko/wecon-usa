@@ -18,7 +18,6 @@
   </style>
 </head>
 <body>
-  {% include quote-bar.html %}
   <header class="topbar container">
     <a href="{{ site.baseurl }}/" class="brand">
       <img src="{{ site.baseurl }}/img/wecon-logo.svg" alt="Wecon" class="logo">
@@ -27,7 +26,7 @@
       <a href="{{ site.baseurl }}/#products">Products</a>
       <a href="{{ site.baseurl }}/#shipping">Shipping</a>
       <a href="{{ site.baseurl }}/#contact">Contact</a>
-      <a href="https://www.ebay.com/usr/wecon-usa" target="_blank" rel="noopener">eBay</a>
+      {% include quote-bar.html %}
     </nav>
   </header>
 
