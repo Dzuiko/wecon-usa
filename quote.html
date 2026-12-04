@@ -1,0 +1,67 @@
+---
+layout: null
+permalink: /quote/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Request Invoice – WECON USA</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="{{ site.baseurl }}/img/favicon.ico">
+  <link rel="stylesheet" href="{{ site.baseurl }}/css/site.css">
+  {% include analytics.html %}
+</head>
+<body>
+  {% include quote-bar.html %}
+  <header class="topbar container">
+    <a href="{{ site.baseurl }}/" class="brand">
+      <img src="{{ site.baseurl }}/img/wecon-logo.svg" alt="Wecon" class="logo">
+    </a>
+    <nav class="nav">
+      <a href="{{ site.baseurl }}/#products">Products</a>
+      <a href="{{ site.baseurl }}/#shipping">Shipping</a>
+      <a href="{{ site.baseurl }}/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container quote-page">
+    <h1>Request an Invoice</h1>
+    <p>Review your quote list and tell us where to ship. No payment is collected here.</p>
+    <noscript><p>JavaScript is required for the quote list. Please <a href="{{ site.baseurl }}/#contact">contact us</a> instead.</p></noscript>
+    <div id="quote-app" hidden>
+      <p id="quote-status" role="status" aria-live="polite"></p>
+      <div id="quote-items"></div>
+      <p id="quote-empty">Your quote list is empty. <a href="{{ site.baseurl }}/#products">Browse products</a>.</p>
+      <form id="quote-form" action="https://formspree.io/f/xjkeqlvj" method="POST" hidden>
+        <p>Prices, availability, shipping, and any applicable taxes will be confirmed on your invoice.</p>
+        <fieldset>
+          <legend>Contact details</legend>
+          <label>Name <input name="name" autocomplete="name" required></label>
+          <label>Email <input name="email" type="email" autocomplete="email" required></label>
+          <label>Phone <input name="phone" type="tel" autocomplete="tel" required></label>
+          <label>Company (optional) <input name="company" autocomplete="organization"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Delivery method</legend>
+          <label><input type="radio" name="delivery" value="Shipping" checked> Shipping</label>
+          <label><input type="radio" name="delivery" value="Local pickup"> Local pickup in Queens, NY</label>
+        </fieldset>
+        <fieldset id="shipping-fields">
+          <legend>Shipping address</legend>
+          <label>Address <input name="address" autocomplete="shipping address-line1" required></label>
+          <label>Address line 2 (optional) <input name="address2" autocomplete="shipping address-line2"></label>
+          <label>City <input name="city" autocomplete="shipping address-level2" required></label>
+          <label>State / province <input name="state" autocomplete="shipping address-level1" required></label>
+          <label>ZIP / postal code <input name="postal" autocomplete="shipping postal-code" required></label>
+          <label>Country <input name="country" autocomplete="shipping country-name" value="United States" required></label>
+          <label>Shipping preference (optional) <input name="shipping_preference" placeholder="UPS Ground, 2-Day, etc."></label>
+        </fieldset>
+        <label>Additional notes (optional) <textarea name="notes" rows="4"></textarea></label>
+        <button class="btn" type="submit">Send Invoice Request</button>
+      </form>
+    </div>
+  </main>
+  <footer class="footer">© {{ site.time | date: "%Y" }} Wecon America LLC</footer>
+</body>
+</html>

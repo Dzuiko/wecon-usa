@@ -151,3 +151,74 @@ body {
 .contact button {
   margin-top: 0.5rem;
 }
+
+button.btn {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.quote-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  text-align: right;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.quote-bar a {
+  color: #0d3b66;
+  font-weight: bold;
+}
+
+.quote-page {
+  max-width: 760px;
+}
+
+.quote-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.quote-item-details {
+  flex: 1 1 200px;
+}
+
+.quote-item input {
+  width: 5rem;
+}
+
+.quote-page fieldset {
+  margin: 1rem 0;
+  border: 1px solid #ccc;
+}
+
+.quote-page label {
+  display: block;
+  margin: 0.5rem 0;
+}
+
+.quote-page input:not([type="radio"]),
+.quote-page textarea {
+  box-sizing: border-box;
+  padding: 0.5rem;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+.quote-page form label input:not([type="radio"]),
+.quote-page form textarea {
+  display: block;
+  width: 100%;
+}
+
+.quote-page button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

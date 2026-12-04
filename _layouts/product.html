@@ -18,6 +18,7 @@
   </style>
 </head>
 <body>
+  {% include quote-bar.html %}
   <header class="topbar container">
     <a href="{{ site.baseurl }}/" class="brand">
       <img src="{{ site.baseurl }}/img/wecon-logo.svg" alt="Wecon" class="logo">
@@ -78,9 +79,10 @@
     {% endif %}
 
     <p class="btn-row">
-      <a class="btn" href="mailto:sales@wecon-usa.com?subject=Quote%20for%20{{ page.sku | uri_escape }}">Request invoice</a>
+      <button class="btn" type="button" data-quote-add data-sku="{{ page.sku | escape }}" data-title="{{ page.title | escape }}" data-price="{{ page.price | escape }}">Add to Quote</button>
       <a class="btn" href="https://www.ebay.com/usr/wecon-usa" target="_blank" rel="noopener">eBay</a>
     </p>
+    <p id="quote-add-status" role="status" aria-live="polite"></p>
 
     {{ content }}
   </main>
