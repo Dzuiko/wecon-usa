@@ -71,7 +71,10 @@
       const title = document.createElement('strong');
       title.textContent = item.title;
       const description = document.createElement('div');
-      description.textContent = 'SKU: ' + item.sku + ' · $' + item.price + ' each';
+      const sku = document.createElement('span');
+      sku.className = 'sku-inline';
+      sku.textContent = 'SKU: ' + item.sku;
+      description.append(sku, ' · $' + item.price + ' each');
       details.append(title, description);
       const label = document.createElement('label');
       label.textContent = 'Quantity ';

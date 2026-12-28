@@ -3,7 +3,7 @@ layout: product
 title: "Programmable controller expansion module/4 analog output"
 category: "Expansion Module"
 sku: LX3V-4DA
-price: 118
+price: 117
 stock: 1
 image: /img/LX3V-4DA-1.jpg
 images:
@@ -18,11 +18,10 @@ featured: false
 
 WECON LX3V-4DA is a 4-channel analog output expansion module for the LX3V compact PLC series. Each of the four output points can be configured as either a voltage output (−10V~10V) or a current output (−20mA~20mA) by the choice of output terminal, with up to four output points usable at one time. Output values are written to the module as 12-bit conversions.
 
-Key Specifications:
+### Key specifications
 
 **General**
 
-| Item | LX3V-4DA |
 | --- | --- |
 | Channels | 4 |
 | Resolution | 12 bits |
@@ -31,7 +30,6 @@ Key Specifications:
 
 **Power supply**
 
-| Item | LX3V-4DA |
 | --- | --- |
 | Analog circuits | 24V DC ±10%, 55mA (external power supply from main unit) |
 | Digital circuits | 5V DC, 30mA (internal power supply from main unit) |

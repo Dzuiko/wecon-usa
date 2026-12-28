@@ -5,6 +5,9 @@
   <title>{{ page.title }} – WECON USA</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" href="{{ site.baseurl }}/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="{{ site.baseurl }}/css/site.css">
   {% include analytics.html %}
   <style>
@@ -18,7 +21,7 @@
   </style>
 </head>
 <body>
-  <header class="topbar container">
+  <header class="topbar">
     <a href="{{ site.baseurl }}/" class="brand">
       <img src="{{ site.baseurl }}/img/wecon-logo.svg" alt="Wecon" class="logo">
     </a>
@@ -32,10 +35,12 @@
 
   <main class="container">
     <h1>{{ page.title }}</h1>
-    <p><strong>${{ page.price }}</strong>{% if page.stock %} · In stock: {{ page.stock }}{% endif %}</p>
+    {% if page.sku %}<p class="sku">SKU: {{ page.sku }}</p>{% endif %}
+    <p class="product-price"><span class="price">${{ page.price }}</span>{% if page.stock %} <span class="stock {% if page.stock > 0 %}in{% else %}out{% endif %}">Stock: {{ page.stock }}</span>{% endif %}</p>
 
     {%- comment -%} Determine main image (first of images[], else image) {%- endcomment -%}
-    {%- assign has_images = page.images and page.images.size and page.images.size > 0 -%}
+    {%- assign has_images = false -%}
+    {%- if page.images and page.images.size > 0 -%}{%- assign has_images = true -%}{%- endif -%}
     {%- if has_images -%}
       {%- assign main_image = page.images[0] -%}
     {%- else -%}
@@ -64,7 +69,11 @@
       {% if page.specs.size %}
         <ul>
           {% for s in page.specs %}
-            <li>{{ s | strip }}</li>
+            {%- capture s_text -%}{{ s | strip }}{%- endcapture -%}
+            {%- if s_text contains '=>' -%}
+              {%- assign s_text = s_text | remove: '{' | remove: '}' | remove: '"' | replace: '=>', ': ' -%}
+            {%- endif -%}
+            <li>{{ s_text }}</li>
           {% endfor %}
         </ul>
       {% else %}

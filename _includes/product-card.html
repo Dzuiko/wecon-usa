@@ -1,9 +1,17 @@
 <article class="card">
   <a href="{{ site.baseurl }}{{ product.url }}">
-    <img src="{{ site.baseurl }}{{ product.image }}" alt="{{ product.title }}" loading="lazy">
-    <h4>{{ product.title }}</h4>
-    <div class="muted">
-      ${{ product.price }}{% if product.stock %} · Stock: {{ product.stock }}{% endif %}
+    <div class="card-img">
+      <img src="{{ site.baseurl }}{{ product.image }}" alt="{{ product.title }}" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h4>{{ product.title }}</h4>
+      {% if product.sku %}<div class="card-sku">SKU: {{ product.sku }}</div>{% endif %}
+      <div class="card-meta">
+        <span class="price">${{ product.price }}</span>
+        {% if product.stock %}
+          <span class="stock {% if product.stock > 0 %}in{% else %}out{% endif %}">Stock: {{ product.stock }}</span>
+        {% endif %}
+      </div>
     </div>
   </a>
 </article>

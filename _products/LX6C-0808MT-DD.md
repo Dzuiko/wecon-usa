@@ -1,6 +1,6 @@
 ---
 layout: product
-title: "PLC LX6C-0808MT-DD"
+title: "Codesys PLC LX6C-0808MT-DD"
 category: "PLC"
 sku: LX6C-0808MT-DD
 price: 701

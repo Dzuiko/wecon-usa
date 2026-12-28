@@ -8,35 +8,14 @@ layout: null
   <title>WECON USA – PLC & HMI (In Stock, USA)</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" href="img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/site.css">
   {% include analytics.html %}
-  <style>
-    header.topbar.container {
-      background: url('img/bg-plc-hmi.jpg') center/cover no-repeat;
-      min-height: 260px;
-      display: flex;
-      flex-direction: row;
-      align-items: flex-start;
-      justify-content: space-between;
-      padding-bottom: 24px;
-      position: relative;
-    }
-    header .brand, header .nav {
-      position: relative;
-      z-index: 2;
-    }
-    header::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(11,15,20,0.55);
-      z-index: 1;
-      pointer-events: none;
-    }
-  </style>
 </head>
 <body>
-  <header id="home" class="topbar container">
+  <header id="home" class="topbar">
     <a href="#home" class="brand">
       <img src="img/wecon-logo.svg" alt="Wecon" class="logo">
     </a>
@@ -48,39 +27,45 @@ layout: null
     </nav>
   </header>
 
-  <main class="container">
-    <section class="header-hero">
+  <section class="hero">
+    <div class="container">
       <h1>PLC & HMI — In Stock in USA</h1>
-      <p>Transparent prices. Ships from NYC in 1–2 business days. No import duty.</p>
+      <p class="sub">Transparent prices. Ships from NYC in 1–2 business days. No import duty.</p>
       <div class="badges">
         <span class="badge">Official Wecon supplier</span>
         <span class="badge">Warehouse: Queens, NY</span>
         <span class="badge">Invoice via bank (ACH)</span>
       </div>
-    </section>
+    </div>
+  </section>
+
+  <main class="container">
 
     <!-- Overview / Links to partner site -->
     <section id="overview">
         <h2>Overview</h2>
-        <p>We supply <strong>Wecon</strong> PLCs and HMIs. Full specifications and product families are available on the <a href="https://www.we-con.com.cn/en/" target="_blank" rel="noopener">official Wecon website</a>; software and manuals are available on the <a href="https://www.we-con.com.cn/en/service.html" target="_blank" rel="noopener">Wecon Service page</a>. For training and tutorials, visit the <a href="https://www.youtube.com/@WeconTechnology/featured" target="_blank" rel="noopener">Wecon YouTube channel</a>.</p>
+        <p>We supply <strong>Wecon</strong> PLCs and HMIs. You'll find full specifications and product families on the <a href="https://www.we-con.com.cn/en/" target="_blank" rel="noopener">official Wecon website</a>. The programming software, PLC Editor for PLCs and PIStudio for HMIs, is <strong>free to download and use</strong>, with manuals available on the <a href="https://www.we-con.com.cn/en/service.html" target="_blank" rel="noopener">Wecon Service page</a>. For training and tutorials, the <a href="https://www.youtube.com/@WeconTechnology/featured" target="_blank" rel="noopener">Wecon YouTube channel</a> is a great place to start.</p>
         <div class="note">If you don’t find what you need here, browse the full Wecon catalog above and send me a request — I’ll quote and import on demand.</div>
     </section>
 
+    {% assign featured = site.products | where: "featured", true %}
+    {% if featured.size > 0 %}
     <section id="featured">
       <h2>Featured</h2>
       <div class="grid">
-        {% assign featured = site.products | where: "featured", true %}
         {% for product in featured %}
           {% include product-card.html product=product %}
         {% endfor %}
       </div>
     </section>
+    {% endif %}
 
     <section id="products">
       <h2>All products</h2>
       {% assign categories = site.products | map: "category" | uniq %}
       {% for category in categories %}
-        <h3>{{ category }}</h3>
+        {% assign cat_products = site.products | where: "category", category %}
+        <h3>{{ category }} <span class="count">{{ cat_products.size }} SKUs</span></h3>
         <div class="grid">
           {% for product in site.products %}
             {% if product.category == category %}

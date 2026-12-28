@@ -1,0 +1,6 @@
+source "https://rubygems.org"
+gem "jekyll", "~> 4.2.2"
+gem "jekyll-sitemap"
+gem "webrick"
+gem "ffi", "~> 1.15.5"
+gem "em-websocket", "~> 0.5.3"

@@ -1,6 +1,6 @@
 ---
 layout: product
-title: "BD Module: LX3V-2ADI2DAI-BD"
+title: "BD Module: 2-channel analog input/output (4~20mA)"
 category: "Extension Board"
 sku: LX3V-2ADI2DAI-BD
 price: 58
@@ -9,16 +9,17 @@ image: /img/LX3V-2ADI2DAI-BD.jpg
 images:
   - /img/LX3V-2ADI2DAI-BD.jpg
 specs:
-  - LX3V-2ADI2DAI-BD: 2 * Analog Input / Analog Output (4~20mA)
-  - LX3V-2ADV2DAV-BD: 2 * Analog Input / Output (-10V~10V)
+  - "LX3V-2ADI2DAI-BD: 2 * Analog Input / Analog Output (4~20mA)"
+  - "LX3V-2ADV2DAV-BD: 2 * Analog Input / Output (-10V~10V)"
   - Power supply 24VDC ±10%, 50mA; 5VDC ±10%, 70mA (from PLC host)
-  - Occupied I/O points: None
+  - "Occupied I/O points: None"
 featured: false
 ---
 
+
 WECON LX3V-2ADI2DAI-BD / LX3V-2ADV2DAV-BD is an analog I/O expansion board (BD module) for the LX3V compact PLC series. The ADI/DAI version provides 2 analog inputs and 2 analog outputs at DC 4~20mA, while the ADV/DAV version provides 2 analog inputs and 2 analog outputs at DC −10V~10V. The board is powered by the PLC host and occupies no I/O points.
 
-Key Specifications (LX3V-2ADI2DAI-BD / LX3V-2ADV2DAV-BD):
+### Key specifications (LX3V-2ADI2DAI-BD / LX3V-2ADV2DAV-BD)
 
 **Common**
 

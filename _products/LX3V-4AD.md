@@ -18,11 +18,10 @@ featured: false
 
 WECON LX3V-4AD is a 4-channel analog input expansion module for the LX3V compact PLC series. Each of the four input points can be configured as either a voltage input (−10V~10V) or a current input (−20mA~20mA) by the choice of input terminal, with up to four input points usable at one time. Conversion results are stored as 12-bit values.
 
-Key Specifications:
+### Key specifications
 
 **General**
 
-| Item | LX3V-4AD |
 | --- | --- |
 | Channels | 4 |
 | Resolution | 12 bits |
@@ -31,7 +30,6 @@ Key Specifications:
 
 **Power supply**
 
-| Item | LX3V-4AD |
 | --- | --- |
 | Analog circuits | 24V DC ±10%, 55mA (external power supply from main unit) |
 | Digital circuits | 5V DC, 90mA (internal power supply from main unit) |
