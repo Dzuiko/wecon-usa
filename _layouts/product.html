@@ -2,7 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>{{ page.title }} – WECON USA</title>
+  <title>{% if page.sku %}{{ page.sku }} – {{ page.title }} – in stock USA{% else %}{{ page.title }} – WECON USA{% endif %}</title>
+  <meta name="description" content="{{ page.sku }} — {{ page.title }}. ${{ page.price }}, in stock, ships from Queens, NY in 1–2 business days.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "{{ page.title | escape }}",
+    "sku": "{{ page.sku | escape }}",
+    "image": "{{ site.url }}{{ page.image }}",
+    "description": "{{ page.title | escape }} — in stock in USA, ships from Queens, NY in 1–2 business days.",
+    "brand": { "@type": "Brand", "name": "Wecon" },
+    "offers": {
+      "@type": "Offer",
+      "url": "{{ site.url }}{{ page.url }}",
+      "priceCurrency": "USD",
+      "price": "{{ page.price }}",
+      "availability": "{% if page.stock and page.stock > 0 %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}"
+    }
+  }
+  </script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" href="{{ site.baseurl }}/img/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
