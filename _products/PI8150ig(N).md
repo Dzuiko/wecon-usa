@@ -5,11 +5,9 @@ category: "HMI"
 sku: PI8150ig(N)
 price: 582
 stock: 1
-image: /img/PI8150ig(NWG)-1.jpg
+image: /img/PI8150ig_N-1.jpg
 images:
-  - /img/PI8150ig(NWG)-1.jpg
   - /img/PI8150ig_N-1.jpg
-  - /img/PI8150ig(NWG)-3.jpg
   - /img/PI8150ig_N-2.jpg
 specs:
   - "Display: 15inch TFT, 1024x768, 300 cd/m2 brightness"
